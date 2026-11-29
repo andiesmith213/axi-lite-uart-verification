@@ -6,7 +6,7 @@ env_successful=0
 function check_env {
     source set_env_var.sh
     #check that environment variables were set. If not, stop execution
-    for var in VERILATOR_PATH REPO_ROOT UVM_HOME; do
+    for var in VERILATOR_PATH REPO_ROOT; do
         path=${!var-}
         if [[ -z "$path" || ! -d "$path" ]]; then
             printf 'Error: %s is unset, empty, or not a directory: %s\n' "$var" "$path" >&2
@@ -14,6 +14,8 @@ function check_env {
         else env_successful=1
         fi
     done
+    #if REPO_ROOT was succesfully set, point to uvm directory
+    export UVM_HOME=$REPO_ROOT/verification/uvm_pkg/uvm-core-2020.3.1
 }
 
 #building Verilator

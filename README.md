@@ -3,8 +3,8 @@
 This project verifies an open source AXI-Lite based UART utilizing UVM verification methodology.
 
 # Status
-- [] Verification plan — <sub><strong>In progress</strong></sub>
-- [] Environment setup — <sub><strong>In progress</strong></sub>
+- Verification plan — <strong>In progress</strong>
+- Environment setup — <strong>In progress</strong>
 
 # Cloning this repo
 Due to this project verifying separate open source hardware, the RTL is pulled in as a submodule. Therefore, when cloning this repo, use the --recurse-submodules argument to pull in the UART repo under the "hw" directory. 
@@ -35,8 +35,9 @@ If this project was cloned without pulling in the submodule, initialize the subm
 The build script needs to know where verilator, UVM and this repository exist on your computer to build all the dependencies. Therefore, the user needs to set a few environment variables.
 First, add the paths from your computer to the set_env_var.sh file. 
 > VERILATOR_PATH = the path from your computer to where your verilator repo was cloned
+
 > REPO_ROOT = the path from your computer to where this repo is cloned
-> UVM_HOME = the path from your computer to where the "src" directory is, likely under "uvm-core-[date of release]"
+
 Then run this command:
 >```bash 
 > source build.sh
