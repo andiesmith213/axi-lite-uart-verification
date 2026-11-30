@@ -15,7 +15,7 @@ function check_env {
         fi
     done
     #if REPO_ROOT was succesfully set, point to uvm directory
-    export UVM_HOME=$REPO_ROOT/verification/uvm_pkg/uvm-core-2020.3.1
+    export UVM_HOME=$REPO_ROOT/verification/uvm_pkg/uvm-core-2020.3.1/src
 }
 
 #building Verilator
