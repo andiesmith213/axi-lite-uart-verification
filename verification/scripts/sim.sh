@@ -1,25 +1,16 @@
-#verilator --binary --timing --trace-vcd -f $REPO_ROOT/verification/includes/rtl.f -f $REPO_ROOT/verification/includes/ver.f --top-module testbench ../basic_sanity_check.sv 
+#!/bin/bash
 
-#INstructions for compiling and running a UVM test using Verilator:
-# export REPO_ROOT=$PWD
-# export UVM_HOME=/path/to/uvm
+# verilator --binary --top-module testbench \
+#     -Wno-fatal -j 2 \
+#     -f $REPO_ROOT/verification/includes/rtl.f \
+#     -f $REPO_ROOT/verification/includes/uvm.f \
+#     -f $REPO_ROOT/verification/includes/ver.f 
+    # --timing --trace-vcd #NOTE: this slows down the build significantly
 
-# verilator --binary --timing --trace-vcd \
-#   --top-module testbench \
-#   -Mdir verification/tb/obj_dir \
-#   -I"$UVM_HOME/src" \
-#   -f verification/includes/rtl.f \
-#   "$UVM_HOME/src/uvm_pkg.sv" \
-#   "$UVM_HOME/src/dpi/uvm_dpi.cc" \
-#   verification/tb/testbench.sv \
-#   verification/tests/basic_sanity_check.sv
+verilator -Wno-fatal --binary -j 2 --top-module testbench \
+    +incdir+$UVM_HOME +define+UVM_NO_DPI +incdir+$(pwd) \
+    $UVM_HOME/uvm_pkg.sv $REPO_ROOT/verification/tb/testbench.sv
 
 # ./verification/tb/obj_dir/Vtestbench \
 #   +UVM_TESTNAME=basic_sanity_check \
 #   +UVM_VERBOSITY=UVM_LOW
-
-#!/bin/bash
-verilator --binary --timing --trace-vcd --top-module testbench \
-    -f $REPO_ROOT/verification/includes/rtl.f \
-    -f $REPO_ROOT/verification/includes/ver.f 
-
