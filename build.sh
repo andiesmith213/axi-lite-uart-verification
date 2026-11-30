@@ -12,10 +12,10 @@ function check_env {
             printf 'Error: %s is unset, empty, or not a directory: %s\n' "$var" "$path" >&2
             env_successful=0
         else env_successful=1
+            #if REPO_ROOT was succesfully set, point to uvm directory
+            export UVM_HOME=$REPO_ROOT/verification/uvm_pkg/uvm-core-2020.3.1/src
         fi
     done
-    #if REPO_ROOT was succesfully set, point to uvm directory
-    export UVM_HOME=$REPO_ROOT/verification/uvm_pkg/uvm-core-2020.3.1/src
 }
 
 #building Verilator
