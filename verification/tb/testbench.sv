@@ -1,14 +1,12 @@
 
-//import UVM packages and macros
-import uvm_pkg::*;
-`include "uvm_macros.svh"
-
 module testbench;
 
-    //submit testbench to the factory
-    // `uvm_component_utils(testbench)
+    //import UVM packages and macros
+    import uvm_pkg::*;
+    `include "uvm_macros.svh"
 
     //import environment & uart package here
+    import uart_pkg::*;
 
     //Clock and reset generation
     bit clk; 
