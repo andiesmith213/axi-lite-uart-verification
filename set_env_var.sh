@@ -1,2 +1,2 @@
-export VERILATOR_PATH="/from-root-to-repo/verilator"
-export REPO_ROOT="/from-root-to-repo/axi-lite-uart-verification"
+export VERILATOR_PATH="/home/andie/verification/verilator"
+export REPO_ROOT="/home/andie/verification/axi-lite-uart-verification"
