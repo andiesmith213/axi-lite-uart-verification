@@ -39,18 +39,18 @@ class uart_packet extends uvm_sequence_item;
     `uvm_object_utils_end
 
     //constructor method
-    function void new(string name = "uart_packet");
+    function new(string name = "uart_packet");
         super.new(name);
     endfunction
 
     //constraints
-    constraint parity_type_c { parity_type dist {GOOD_PARITY :- 5, BAD_PARITY :- 1}; }
+    constraint parity_type_c { parity_type dist {GOOD_PARITY := 5, BAD_PARITY := 1}; }
 
     //uart_packet methods
     //set_parity(): this method will be used to calulate the value of the parity bit, 
     //determined by the parity type and parity setting
-    function logic set_parity ();
-        logic calculated_parity;
+    function bit set_parity ();
+        bit calculated_parity;
         int count = 0;  //used to determine how many 1's in the data
         if(parity_setting == ODD_PARITY) begin
             foreach(data[i]) begin
