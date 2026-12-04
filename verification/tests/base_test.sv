@@ -3,8 +3,23 @@ class base_test extends uvm_test;
     `uvm_component_utils(base_test)
 
     //constructor method
-    function new(string name = "base_test", uvm_component parent);
+    function new(string name = "base_test", uvm_component parent = null);
         super.new(name, parent);
     endfunction
+
+    testbench tb;
+
+    virtual function void build_phase(uvm_phase phase);
+        super.build_phase(phase);
+
+        tb = testbench::type_id::create("tb", this);
+
+        //enable transaction recording
+        uvm_config_int::set(this, "*", "recording_detail", 1);
+    endfunction : build_phase
+
+    function void end_of_elaboration_phase(uvm_phase phase);
+        uvm_top.print_topology();
+    endfunction : end_of_elaboration_phase
 
 endclass
