@@ -14,7 +14,6 @@ module tb_top;
     // end
 
     //incude testbench and test library
-    `include "testbench.sv"
     `include "test_lib.sv"
 
     initial begin
