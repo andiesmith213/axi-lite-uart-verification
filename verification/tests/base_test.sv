@@ -17,7 +17,7 @@ class base_test extends uvm_test;
         env = uart_env::type_id::create("env", this);
 
         //enable transaction recording
-        // uvm_config_int::set(this, "*", "recording_detail", 1);
+        uvm_config_int::set(this, "*", "recording_detail", 1);
     endfunction : build_phase
 
     function void end_of_elaboration_phase(uvm_phase phase);
