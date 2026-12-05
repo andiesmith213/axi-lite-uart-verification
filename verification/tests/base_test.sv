@@ -1,5 +1,6 @@
 
 class base_test extends uvm_test;
+
     `uvm_component_utils(base_test)
 
     //constructor method
@@ -7,15 +8,16 @@ class base_test extends uvm_test;
         super.new(name, parent);
     endfunction
 
-    testbench tb;
+    //instantiate and build the uvm environment
+    uart_env env;
 
     virtual function void build_phase(uvm_phase phase);
         super.build_phase(phase);
 
-        tb = testbench::type_id::create("tb", this);
+        env = uart_env::type_id::create("env", this);
 
         //enable transaction recording
-        uvm_config_int::set(this, "*", "recording_detail", 1);
+        // uvm_config_int::set(this, "*", "recording_detail", 1);
     endfunction : build_phase
 
     function void end_of_elaboration_phase(uvm_phase phase);
