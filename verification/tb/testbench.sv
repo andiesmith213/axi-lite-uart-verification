@@ -1,5 +1,5 @@
 
-module tb_top;
+module testbench;
 
     //import UVM packages and macros
     import uvm_pkg::*;
