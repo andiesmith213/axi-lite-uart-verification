@@ -7,6 +7,4 @@ class uart_sequencer extends uvm_sequencer #(uart_packet);
         super.new(name, parent);
     endfunction
 
-    
-
 endclass

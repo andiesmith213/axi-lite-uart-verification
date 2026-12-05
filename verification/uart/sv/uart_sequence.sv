@@ -1,5 +1,5 @@
 
-class uart_sequence extends uvm_sequence #(uart_packet);
+class uart_sequence extends uvm_sequence#(uart_packet);
     
     `uvm_object_utils(uart_sequence)
 
