@@ -7,11 +7,15 @@ class uart_agent extends uvm_agent;
     endfunction
 
     uart_sequencer seqr;
+    uart_driver drv;
+    uart_monitor mon;
 
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
 
         seqr = uart_sequencer::type_id::create("seqr", this);
+        drv = uart_driver::type_id::create("drv", this);
+        mon = uart_monitor::type_id::create("mon", this);
     endfunction : build_phase
 
 endclass
