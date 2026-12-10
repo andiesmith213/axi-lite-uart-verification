@@ -1,33 +1,37 @@
 
-    //Instantiate DUT
-    // axiluart DUT (    
-    //         .S_AXI_ACLK (clk),
-    //         .S_AXI_ARESETN (rst),
-    //         .S_AXI_AWVALID (),
-    //         .S_AXI_AWREADY (),
-    //         .S_AXI_AWADDR (),
-    //         .S_AXI_AWPROT (),
-    //         .S_AXI_WVALID (),
-    //         .S_AXI_WREADY (),
-    //         .S_AXI_WDATA (),
-    //         .S_AXI_WSTRB (),
-    //         .S_AXI_BVALID (),
-    //         .S_AXI_BREADY (),
-    //         .S_AXI_BRESP (),
-    //         .S_AXI_ARVALID (),
-    //         .S_AXI_ARREADY (),
-    //         .S_AXI_ARADDR (),
-    //         .S_AXI_ARPROT (),
-    //         .S_AXI_RVALID (),
-    //         .S_AXI_RREADY (),
-    //         .S_AXI_RDATA (),
-    //         .S_AXI_RRESP (),
-    //         .i_uart_rx (),
-    //         .o_uart_tx (),
-    //         .i_cts_n (),
-    //         .o_rts_n (),
-    //         .o_uart_rx_int (),  //irq
-    //         .o_uart_tx_int (),  //irq
-    //         .o_uart_rxfifo_int (),  //irq
-    //         .o_uart_txfifo_int ()   //irq
-    // );
+interface uart_if(
+    //pass clock and reset to interface
+    input logic clk,
+    input logic rst
+);
+
+    //all other signals are internal to the interface
+    logic AXI_AWVALID;
+    logic AXI_AWREADY;
+    logic AXI_AWADDR;
+    logic AXI_AWPROT;
+    logic AXI_WVALID;
+    logic AXI_WREADY;
+    logic AXI_WDATA;
+    logic AXI_WSTRB;
+    logic AXI_BVALID;
+    logic AXI_BREADY;
+    logic AXI_BRESP;
+    logic AXI_ARVALID;
+    logic AXI_ARREADY;
+    logic AXI_ARADDR;
+    logic AXI_ARPROT;
+    logic AXI_RVALID;
+    logic AXI_RREADY;
+    logic AXI_RDATA;
+    logic AXI_RRESP;
+    logic uart_rx;
+    logic uart_tx;
+    // logic cts_n;
+    // logic rts_n;
+    logic uart_rx_irq;
+    logic uart_tx_irq;
+    logic uart_rxfifo_irq;
+    logic uart_txfifo_irq;
+
+endinterface

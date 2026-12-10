@@ -1,6 +1,9 @@
 
 module testbench;
 
+    timeunit 1ns;
+    timeprecision 100ps;
+
     //import UVM packages and macros
     import uvm_pkg::*;
     `include "uvm_macros.svh"
@@ -27,33 +30,33 @@ module testbench;
     axiluart DUT (    
             .S_AXI_ACLK         (intfc.clk),
             .S_AXI_ARESETN      (intfc.rst),
-            .S_AXI_AWVALID      (),
-            .S_AXI_AWREADY      (),
-            .S_AXI_AWADDR       (),
-            .S_AXI_AWPROT       (),
-            .S_AXI_WVALID       (),
-            .S_AXI_WREADY       (),
-            .S_AXI_WDATA        (),
-            .S_AXI_WSTRB        (),
-            .S_AXI_BVALID       (),
-            .S_AXI_BREADY       (),
-            .S_AXI_BRESP        (),
-            .S_AXI_ARVALID      (),
-            .S_AXI_ARREADY      (),
-            .S_AXI_ARADDR       (),
-            .S_AXI_ARPROT       (),
-            .S_AXI_RVALID       (),
-            .S_AXI_RREADY       (),
-            .S_AXI_RDATA        (),
-            .S_AXI_RRESP        (),
-            .i_uart_rx          (),
-            .o_uart_tx          (),
-            .i_cts_n            (),
-            .o_rts_n            (),
-            .o_uart_rx_int      (),  //irq
-            .o_uart_tx_int      (),  //irq
-            .o_uart_rxfifo_int  (),  //irq
-            .o_uart_txfifo_int  ()   //irq
+            .S_AXI_AWVALID      (intfc.AXI_AWVALID),
+            .S_AXI_AWREADY      (intfc.AXI_AWREADY),
+            .S_AXI_AWADDR       (intfc.AXI_AWADDR),
+            .S_AXI_AWPROT       (intfc.AXI_AWPROT),
+            .S_AXI_WVALID       (intfc.AXI_WVALID),
+            .S_AXI_WREADY       (intfc.AXI_WREADY),
+            .S_AXI_WDATA        (intfc.AXI_WDATA),
+            .S_AXI_WSTRB        (intfc.AXI_WSTRB),
+            .S_AXI_BVALID       (intfc.AXI_BVALID),
+            .S_AXI_BREADY       (intfc.AXI_BREADY),
+            .S_AXI_BRESP        (intfc.AXI_BRESP),
+            .S_AXI_ARVALID      (intfc.AXI_ARVALID),
+            .S_AXI_ARREADY      (intfc.AXI_ARREADY),
+            .S_AXI_ARADDR       (intfc.AXI_ARADDR),
+            .S_AXI_ARPROT       (intfc.AXI_ARPROT),
+            .S_AXI_RVALID       (intfc.AXI_RVALID),
+            .S_AXI_RREADY       (intfc.AXI_RREADY),
+            .S_AXI_RDATA        (intfc.AXI_RDATA),
+            .S_AXI_RRESP        (intfc.AXI_RRESP),
+            .i_uart_rx          (intfc.uart_rx),
+            .o_uart_tx          (intfc.uart_tx),
+            // .i_cts_n            (),
+            // .o_rts_n            (),
+            .o_uart_rx_int      (intfc.uart_rx_irq),  
+            .o_uart_tx_int      (intfc.uart_tx_irq),  
+            .o_uart_rxfifo_int  (intfc.uart_rxfifo_irq),  
+            .o_uart_txfifo_int  (intfc.uart_txfifo_irq)   
     );
 
     //incude test library
