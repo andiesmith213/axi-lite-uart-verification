@@ -23,13 +23,15 @@ module testbench;
     end
 
     //connect uart interface and register to config db
-    uart_if intfc(clk, rst);
-    uvm_config_db#(virtual uart_if)::set(null, "*", "uart_if", intfc);
+    uart_if intfc(clk, reset);
+    initial begin
+        uvm_config_db#(virtual uart_if)::set(uvm_root::get(), "*", "vif", intfc);
+    end
 
     //Instantiate DUT
     axiluart DUT (    
             .S_AXI_ACLK         (intfc.clk),
-            .S_AXI_ARESETN      (intfc.rst),
+            .S_AXI_ARESETN      (intfc.reset),
             .S_AXI_AWVALID      (intfc.AXI_AWVALID),
             .S_AXI_AWREADY      (intfc.AXI_AWREADY),
             .S_AXI_AWADDR       (intfc.AXI_AWADDR),
