@@ -1,15 +1,15 @@
 
 class base_test extends uvm_test;
 
+    //instantiate and build the uvm environment
+    uart_env env;
+
     `uvm_component_utils(base_test)
 
     //constructor method
     function new(string name = "base_test", uvm_component parent = null);
         super.new(name, parent);
     endfunction
-
-    //instantiate and build the uvm environment
-    uart_env env;
 
     virtual function void build_phase(uvm_phase phase);
         super.build_phase(phase);
