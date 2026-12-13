@@ -2,36 +2,58 @@
 interface uart_if(
     //pass clock and reset to interface
     input logic clk,
-    input logic rst
+    input logic reset
 );
 
     //all other signals are internal to the interface
-    logic AXI_AWVALID;
-    logic AXI_AWREADY;
-    logic AXI_AWADDR;
-    logic AXI_AWPROT;
-    logic AXI_WVALID;
-    logic AXI_WREADY;
-    logic AXI_WDATA;
-    logic AXI_WSTRB;
-    logic AXI_BVALID;
-    logic AXI_BREADY;
-    logic AXI_BRESP;
-    logic AXI_ARVALID;
-    logic AXI_ARREADY;
-    logic AXI_ARADDR;
-    logic AXI_ARPROT;
-    logic AXI_RVALID;
-    logic AXI_RREADY;
-    logic AXI_RDATA;
-    logic AXI_RRESP;
-    logic uart_rx;
-    logic uart_tx;
-    // logic cts_n;
-    // logic rts_n;
-    logic uart_rx_irq;
-    logic uart_tx_irq;
-    logic uart_rxfifo_irq;
-    logic uart_txfifo_irq;
+    //write signals
+    logic           AXI_AWVALID;
+    logic           AXI_AWREADY;
+    logic [3:0]     AXI_AWADDR;
+    logic [2:0]     AXI_AWPROT;
+    logic           AXI_WVALID;
+    logic           AXI_WREADY;
+    logic [31:0]    AXI_WDATA;
+    logic [3:0]     AXI_WSTRB;
+
+    //write response signals
+    logic           AXI_BVALID;
+    logic           AXI_BREADY;
+    logic [1:0]     AXI_BRESP;
+
+    //read signals
+    logic           AXI_ARVALID;
+    logic           AXI_ARREADY;
+    logic [3:0]     AXI_ARADDR;
+    logic [2:0]     AXI_ARPROT;
+    logic           AXI_RVALID;
+    logic           AXI_RREADY;
+    logic [31:0]    AXI_RDATA;
+    logic [1:0]     AXI_RRESP;
+
+    //uart signals
+    logic           uart_rx;
+    logic           uart_tx;
+    // logic           cts_n; //flow control
+    // logic           rts_n; //flow control
+    logic           uart_rx_irq;      //interrupt
+    logic           uart_tx_irq;      //interrupt
+    logic           uart_rxfifo_irq;      //interrupt
+    logic           uart_txfifo_irq;      //interrupt
+
+    // //create clocking blocks to driver and monitor 
+    // clocking uart_driver_cb @(posedge clk);
+    //     default input #1 output #1;
+    //     output uart_out;
+    // endclocking
+
+    // clocking uart_monitor_cb @(posedge clk);
+    //     default input #1 output #1;
+    //     output uart_in;
+    // endclocking
+    
+    // //connect clocking blocks to uart_driver and uart_monitor
+    // modport drv(clocking uart_driver_cb, input clk, input rst);
+    // modport mon(clocking uart_monitor_cb, input clk, input rst);
 
 endinterface
