@@ -18,4 +18,11 @@ class uart_agent extends uvm_agent;
         mon = uart_monitor::type_id::create("mon", this);
     endfunction : build_phase
 
+    function void connect_phase(uvm_phase phase);
+        super.connect_phase(phase);
+
+        //connect the driver to the sequencer through TLM
+        drv.seq_item_port.connect(seqr.seq_item_export);
+    endfunction : connect_phase
+
 endclass
