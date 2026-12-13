@@ -7,6 +7,6 @@ $UVM_HOME/uvm_pkg.sv
 +incdir+$REPO_ROOT/verification/tb
 +incdir+$REPO_ROOT/verification/tests
 +incdir+$REPO_ROOT/verification/uart/sv
-$REPO_ROOT/verification/uart/sv/uart_pkg.sv
 $REPO_ROOT/verification/uart/sv/uart_if.sv
+$REPO_ROOT/verification/uart/sv/uart_pkg.sv
 $REPO_ROOT/verification/tb/testbench.sv
