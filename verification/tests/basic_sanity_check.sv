@@ -1,18 +1,18 @@
 //Runs one basic sequence through the design to check connectivity
 class basic_sanity_check extends base_test;
 
+    //create handle to sequence
+    uart_sequence seq;
+
     `uvm_component_utils(basic_sanity_check)
 
-    function new(string name = "basic_sanity_check", uvm_component parent = null);
+    function new(string name = "basic_sanity_check", uvm_component parent = uvm_root::get());
         super.new(name, parent);
     endfunction
 
-    //create handle to sequence and build sequence (environment built in base test)
-    uart_sequence seq;
-
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
-
+        //build uart sequence
         seq = uart_sequence::type_id::create("seq");
     endfunction : build_phase
 
