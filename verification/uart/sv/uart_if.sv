@@ -41,19 +41,18 @@ interface uart_if(
     logic           uart_rxfifo_irq;      //interrupt
     logic           uart_txfifo_irq;      //interrupt
 
-    // //create clocking blocks to driver and monitor 
-    // clocking uart_driver_cb @(posedge clk);
-    //     default input #1 output #1;
-    //     output uart_out;
-    // endclocking
+    //create clocking block and connect uart transmission to driver
+    clocking uart_driver_cb @(posedge clk);
+        default input #1 output #1;
+        output uart_tx;
+    endclocking
+    modport drv_if(clocking uart_driver_cb, input clk, input reset);
 
+    //create clocking block and connect uart transmission to driver and monitor 
     // clocking uart_monitor_cb @(posedge clk);
     //     default input #1 output #1;
     //     output uart_in;
     // endclocking
-    
-    // //connect clocking blocks to uart_driver and uart_monitor
-    // modport drv(clocking uart_driver_cb, input clk, input rst);
     // modport mon(clocking uart_monitor_cb, input clk, input rst);
 
 endinterface
